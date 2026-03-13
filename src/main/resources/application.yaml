@@ -1,0 +1,24 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: ru.pet-clinic
+#  Подключение к БД
+  datasource:
+    url: jdbc:postgresql://localhost:5435/pet-clinic-db
+    username: pet-clinic-user
+    password: pet-clinic-password
+    driver-class-name: org.postgresql.Driver
+#  Валидация данных в БД
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+#Логирование запросов к БД
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
