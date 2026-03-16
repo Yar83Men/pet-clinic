@@ -3,6 +3,7 @@ package ru.pet_clinic.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import ru.pet_clinic.dto.request.PetClinicRequest;
 import ru.pet_clinic.entity.PetClinicEntity;
 import ru.pet_clinic.service.PetClinicService;
 
@@ -27,5 +28,10 @@ public class PetClinicController {
     @GetMapping("/pet/{id}")
     public ResponseEntity<PetClinicEntity> find(@PathVariable(name = "id") Long id){
         return ResponseEntity.ok(petClinicService.findById(id));
+    }
+
+    @PostMapping("/pet")
+    public PetClinicEntity create(@RequestBody PetClinicRequest pet){
+        return petClinicService.create(pet);
     }
 }

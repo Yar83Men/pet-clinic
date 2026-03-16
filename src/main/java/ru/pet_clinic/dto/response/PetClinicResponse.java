@@ -14,5 +14,5 @@ public class PetClinicResponse {
     private int age;
     private String breed;
     private Double weight;
-    private String enimalType;
+    private String animalType;
 }
